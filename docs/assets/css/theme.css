@@ -372,16 +372,29 @@ p {
 
 /* mobile nav */
 @media (max-width: 1199px) {
+  /* GSAP leaves an inline transform on the header; a transformed ancestor
+     becomes the containing block for the fixed nav overlay and clips it
+     to the header bar. Drop it while the menu is open. */
+  .mobile-nav-active .header {
+    transform: none !important;
+  }
   .mobile-nav-active .navmenu {
-    background: #ffffff;
+    background: transparent;
+    pointer-events: none;
     --paper: #0a090f;
     --paper-2: #4e4e4e;
     --paper-3: #65758a;
     --acid: #0078ff;
-    backdrop-filter: blur(20px);
+  }
+  .mobile-nav-active .navmenu > ul,
+  .mobile-nav-active .mobile-nav-toggle {
+    pointer-events: auto;
   }
   .mobile-nav-active .navmenu > ul {
-    padding: 5rem 1.5rem 2rem;
+    background: #ffffff;
+    padding: 3.5rem 1.5rem 1.5rem;
+    border-radius: 14px;
+    box-shadow: 0 24px 60px rgba(10, 9, 15, 0.28);
   }
   .mobile-nav-active .navmenu a {
     font-size: 1.5rem;
@@ -1730,7 +1743,6 @@ html[data-theme="dark"] .index-page {
 }
 html[data-theme="dark"] .project-dialog,
 html[data-theme="dark"] .language-options,
-html[data-theme="dark"] .mobile-nav-active .navmenu,
 html[data-theme="dark"] .mobile-nav-active .navmenu > ul {
   background: #1a2535;
   color: #edf3ff;

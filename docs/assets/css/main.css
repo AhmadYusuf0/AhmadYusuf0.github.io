@@ -356,7 +356,8 @@ button.mobile-nav-toggle {
     display: none;
     list-style: none;
     position: absolute;
-    inset: 60px 20px 20px 20px;
+    inset: 60px 20px auto 20px;
+    max-height: calc(100dvh - 80px);
     padding: 10px 0;
     margin: 0;
     border-radius: 6px;
@@ -443,8 +444,8 @@ button.mobile-nav-toggle {
     color: #fff;
     position: absolute;
     font-size: 32px;
-    top: 15px;
-    right: 15px;
+    top: 72px;
+    right: 30px;
     margin-right: 0;
     z-index: 9999;
   }
